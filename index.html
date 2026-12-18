@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balise — Pars en rando, tes proches savent que tout va bien</title>
+  <meta name="description" content="Balise partage ta position en direct avec tes proches pendant tes randos et donne l’alerte si quelque chose cloche. Statuts en un geste, contrôle « Tout va bien ? », SOS. Sans SMS.">
+  <meta name="theme-color" content="#B9A7F4">
+  <link rel="canonical" href="https://baliserando.fr/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://baliserando.fr/">
+  <meta property="og:title" content="Balise — Tout va bien">
+  <meta property="og:description" content="Pars en rando l’esprit léger : tes proches suivent ta sortie en direct et sont prévenus si quelque chose cloche.">
+  <meta property="og:image" content="https://baliserando.fr/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Balise, accueil"><img src="assets/icone.svg" alt="" width="40" height="40">Balise</a>
+    <nav aria-label="Principale">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#proches">Pour tes proches</a>
+      <a class="pill" href="#liste">Être prévenu</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="hero" aria-labelledby="titre">
+    <div class="wrap">
+      <div>
+        <img class="logo" src="assets/logo.svg" alt="Balise" width="750" height="330">
+        <div class="soon"><i aria-hidden="true"></i>Bientôt disponible</div>
+        <h1 id="titre">Pars en rando.<br>Tes proches savent que tout va bien.</h1>
+        <p class="lead">Balise partage ta position en direct avec les personnes de ton choix, et les prévient si quelque chose cloche. Sans SMS, sans prise de tête.</p>
+        <form class="waitlist" id="liste" novalidate>
+          <label class="title" for="email-1">Sois prévenu le jour de la sortie</label>
+          <div class="row">
+            <input id="email-1" type="email" name="email" autocomplete="email" inputmode="email" placeholder="ton.adresse@exemple.fr" required>
+            <button class="btn" type="submit">M’inscrire</button>
+          </div>
+          <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="note">Une seule adresse e-mail, utilisée uniquement pour t’annoncer la sortie de Balise. Pas de pub. <a href="confidentialite.html#liste-attente">En savoir plus</a></p>
+          <p class="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="phone-col">
+        <svg class="phone" viewBox="0 0 320 640" role="img" aria-label="Aperçu de l’appli Balise pendant une rando : carte avec le tracé, statut « Au sommet » et bandeau « Tout va bien ».">
+          <defs>
+            <clipPath id="screen"><rect x="18" y="18" width="284" height="604" rx="36"/></clipPath>
+          </defs>
+          <rect x="6" y="6" width="308" height="628" rx="46" fill="#1C1336"/>
+          <g clip-path="url(#screen)">
+            <rect x="18" y="18" width="284" height="604" fill="#EEF0E4"/>
+            <path d="M18 250 C 90 230, 120 300, 200 270 S 290 220, 302 240 L302 18 L18 18Z" fill="#E2EAD3"/>
+            <path d="M210 330 c 30 -18 70 -6 78 20 c 8 26 -22 44 -52 40 c -30 -4 -50 -42 -26 -60z" fill="#CFE5EE" stroke="#B4D3E0" stroke-width="2"/>
+            <g fill="none" stroke="#D4D8C0" stroke-width="1.6">
+              <path d="M40 120 c 40 -30 110 -36 150 -10 s 70 60 100 40"/>
+              <path d="M30 160 c 50 -30 120 -30 160 -2 s 80 56 110 36"/>
+              <path d="M24 205 c 60 -26 130 -22 168 8 s 86 46 110 30"/>
+              <path d="M60 90 c 30 -24 90 -30 120 -10 s 60 50 90 34"/>
+              <path d="M95 62 c 24 -14 60 -16 80 -4 s 40 30 60 22"/>
+              <path d="M20 300 c 50 0 70 40 120 30"/>
+              <path d="M20 340 c 50 -4 80 40 130 32"/>
+            </g>
+            <path d="M74 392 C 96 350, 70 318, 104 286 S 150 236, 132 196 S 150 120, 196 100" fill="none" stroke="#3A2370" stroke-opacity=".4" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10"/>
+            <path d="M74 392 C 96 350, 70 318, 104 286 S 150 236, 132 196 S 150 120, 196 100" fill="none" stroke="#7B5CF0" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="74" cy="392" r="9" fill="#FFF6E5" stroke="#3A2370" stroke-width="3"/>
+            <path d="M190 84 l 6 -12 l 6 12z" fill="#3A2370"/>
+            <circle class="dot-pulse" cx="196" cy="100" r="12" fill="#7B5CF0"/>
+            <circle cx="196" cy="100" r="9" fill="#7B5CF0" stroke="#fff" stroke-width="3.5"/>
+            <rect x="34" y="44" width="252" height="40" rx="20" fill="#E6F6EC" stroke="#1B8A4C" stroke-width="2"/>
+            <circle cx="56" cy="64" r="5.5" fill="#1B8A4C"/>
+            <text x="70" y="70" font-family="Jakarta, sans-serif" font-weight="800" font-size="15" fill="#1B6B3E">En rando · Tout va bien</text>
+            <rect x="18" y="420" width="284" height="220" rx="30" fill="#FFFFFF"/>
+            <rect x="140" y="432" width="40" height="5" rx="2.5" fill="#E1DCEE"/>
+            <text x="38" y="466" font-family="Jakarta, sans-serif" font-weight="700" font-size="12" letter-spacing="1.5" fill="#8C86A0">LAC BLANC · 2 h 41</text>
+            <text x="38" y="496" font-family="Jakarta, sans-serif" font-weight="800" font-size="24" fill="#17122B">Au sommet !</text>
+            <rect x="34" y="514" width="176" height="44" rx="16" fill="#EEE9FD" stroke="#3A2370" stroke-width="2"/>
+            <text x="54" y="541" font-family="Jakarta, sans-serif" font-weight="800" font-size="15" fill="#3A2370">↩︎ Sur le retour</text>
+            <rect x="34" y="566" width="176" height="40" rx="16" fill="#F6F4FB"/>
+            <text x="54" y="591" font-family="Jakarta, sans-serif" font-weight="700" font-size="14" fill="#5E5873">Pause photo</text>
+            <circle cx="252" cy="560" r="36" fill="#D93A3A" stroke="#7A1414" stroke-width="3"/>
+            <text x="252" y="566" text-anchor="middle" font-family="Jakarta, sans-serif" font-weight="800" font-size="17" fill="#fff">SOS</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="comment" aria-labelledby="t-comment">
+    <div class="wrap">
+      <p class="kicker">Comment ça marche</p>
+      <h2 id="t-comment">Trois étapes, et tu peux marcher.</h2>
+      <p class="section-lead">Balise est pensée pour être simple à tout âge : de gros boutons, des mots clairs, et rien à régler pendant la rando.</p>
+      <div class="steps">
+        <article class="card">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Prépare ta sortie</h3>
+          <p>Choisis ton itinéraire et l’heure à laquelle tu seras rentré au plus tard. Tes proches, tu les invites une fois pour toutes avec un simple lien.</p>
+          <div class="chips"><span class="chip">Itinéraire</span><span class="chip">Heure limite</span><span class="chip">Proches</span></div>
+        </article>
+        <article class="card">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Pars l’esprit léger</h3>
+          <p>Tes proches suivent ta position et ton tracé en direct. Un geste suffit pour leur dire où tu en es.</p>
+          <div class="chips"><span class="chip">Au sommet</span><span class="chip">Pause photo</span><span class="chip">Sur le retour</span><span class="chip">Au parking</span></div>
+        </article>
+        <article class="card">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Si ça coince, Balise prévient</h3>
+          <p>Pas de réponse au « Tout va bien ? », heure limite dépassée ou SOS : tes proches reçoivent une alerte avec ta dernière position.</p>
+          <div class="chips"><span class="chip">Alerte automatique</span><span class="chip">SOS</span><span class="chip">Entraide</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" aria-labelledby="t-features">
+    <div class="wrap">
+      <p class="kicker">Ce que fait Balise</p>
+      <h2 id="t-features">Un filet de sécurité, sans t’encombrer.</h2>
+      <p class="section-lead">Tout ce qu’il faut pour rassurer ceux qui restent en bas, et rien de plus.</p>
+      <div class="grid">
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+          <h3>Position en direct</h3>
+          <p>Ta position et le chemin parcouru s’affichent sur la carte de tes proches pendant toute la sortie.</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></div>
+          <h3>Statuts en un geste</h3>
+          <p>« Au sommet », « Pause photo », « Sur le retour », « Au parking » : tes proches sont prévenus sans que tu aies à écrire.</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg></div>
+          <h3>« Tout va bien ? »</h3>
+          <p>Si tu restes immobile trop longtemps, Balise te le demande. Sans réponse, tes proches sont alertés.</p>
+        </div>
+        <div class="feature">
+          <div class="ico sos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg></div>
+          <h3>SOS</h3>
+          <p>Garde le doigt appuyé trois secondes : l’alerte part tout de suite avec ta position. Un simple effleurement ne suffit pas, pour éviter les fausses alertes.</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Heure limite</h3>
+          <p>Pas rentré à l’heure prévue ? L’alerte part du serveur, même si ton téléphone n’a plus de batterie ou de réseau.</p>
+        </div>
+        <div class="feature">
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg></div>
+          <h3>Entraide</h3>
+          <p>Si une alerte reste sans suite, les randonneurs Balise à proximité peuvent être prévenus. Tu peux le désactiver pour chaque sortie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="family" id="proches" aria-labelledby="t-proches">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Pour tes proches</p>
+        <h2 id="t-proches">Ceux qui restent en bas dorment tranquilles.</h2>
+        <p class="section-lead" style="margin-bottom:26px">Ils installent Balise, acceptent ton invitation, et c’est tout.</p>
+        <ul>
+          <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Prévenus aux moments clés</b> : le départ, chaque statut (« Au sommet », « Sur le retour »…) et le retour.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Ta position sur la carte</b>, en direct, avec le tracé de la journée.</span></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Une alerte claire</b> s’il faut s’inquiéter, avec ta dernière position connue.</span></li>
+        </ul>
+      </div>
+      <div class="notifs" aria-label="Exemples de notifications reçues par un proche">
+        <div class="notif"><img src="assets/icone.svg" alt="" width="44" height="44"><div><div class="t">Camille part en rando</div><div class="s">Lac Blanc. Touche pour suivre son trajet en direct.</div></div><span class="when">9:02</span></div>
+        <div class="notif"><img src="assets/icone.svg" alt="" width="44" height="44"><div><div class="t">Camille : Au sommet</div><div class="s">Lac Blanc</div></div><span class="when">12:47</span></div>
+        <div class="notif"><img src="assets/icone.svg" alt="" width="44" height="44"><div><div class="t">Camille est de retour</div><div class="s">Lac Blanc : tout va bien, le partage de sa position est terminé.</div></div><span class="when">16:58</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-promesses" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="t-promesses" class="sr-only">Nos engagements</h2>
+      <div class="promise">
+        <div>Sans SMS<span>Tout passe par les notifications de l’appli, sans frais d’envoi.</span></div>
+        <div>Simple à tout âge<span>Gros boutons, textes lisibles, quelques écrans pour démarrer.</span></div>
+        <div>Zéro pub<span>Tes positions ne sont ni vendues ni utilisées pour de la publicité.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="t-cta">
+    <div class="wrap">
+      <div>
+        <h2 id="t-cta">Balise arrive bientôt.</h2>
+        <p>Laisse ton e-mail : on t’écrit le jour de la sortie, et c’est tout.</p>
+        <p class="insta" hidden><a class="btn" id="insta-link" href="#" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>Suivre Balise sur Instagram</a></p>
+      </div>
+      <form class="waitlist" novalidate>
+        <label class="title" for="email-2">Préviens-moi de la sortie</label>
+        <div class="row">
+          <input id="email-2" type="email" name="email" autocomplete="email" inputmode="email" placeholder="ton.adresse@exemple.fr" required>
+          <button class="btn" type="submit">M’inscrire</button>
+        </div>
+        <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="note">Utilisée uniquement pour t’annoncer la sortie. <a href="confidentialite.html#liste-attente">Confidentialité</a></p>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Balise · Tout va bien</span>
+    <nav aria-label="Pied de page">
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="confidentialite.html#mentions-legales">Mentions légales</a>
+      <a href="mailto:contact@baliserando.fr">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
