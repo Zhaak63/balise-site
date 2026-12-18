@@ -4,6 +4,13 @@
 @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Jakarta'; src: url('fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 
+/* Le téléphone en mode sombre ne doit pas « assombrir » le site lui-même (couleurs délavées, logo grisé) :
+   on indique que la page gère déjà le mode sombre, et elle garde ses propres couleurs Lavande. */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  html, body { background: var(--bg); color: var(--ink); }
+}
+
 :root {
   --lav: #B9A7F4;
   --lav-soft: #CFC2F8;
