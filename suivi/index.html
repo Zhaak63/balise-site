@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Suivi en direct — Balise</title>
+  <meta name="description" content="Suivi en direct d’une randonnée avec Balise.">
+  <meta name="theme-color" content="#B9A7F4">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/suivi/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/suivi/suivi.css">
+</head>
+<body class="suivi">
+  <header class="bar">
+    <a class="bar-brand" href="/" aria-label="Balise, accueil"><img src="/assets/icone.svg" alt="" width="34" height="34"><span>Balise</span></a>
+    <p class="bar-live" id="live" aria-live="polite"><i></i><span>Chargement…</span></p>
+  </header>
+
+  <main id="app" class="layout" hidden>
+    <section class="map-wrap" aria-label="Carte de la rando">
+      <div id="map"></div>
+      <button type="button" class="map-btn" id="recenter" aria-label="Recentrer sur la dernière position">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </section>
+
+    <section class="panel">
+      <div class="who">
+        <p class="eyebrow">Suivi en direct</p>
+        <h1 id="who"></h1>
+        <p class="hike-name" id="hikeName"></p>
+      </div>
+
+      <div id="status" class="status" role="status"></div>
+
+      <dl class="stats" id="stats"></dl>
+
+      <div class="card" id="alertsCard" hidden>
+        <h2>Être prévenu par e-mail</h2>
+        <p class="muted">Un e-mail seulement si quelque chose ne va pas, et un autre au retour. Tu confirmeras ton adresse avant.</p>
+        <form id="watchForm" novalidate>
+          <label class="sr-only" for="email">Ton adresse e-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.fr" required maxlength="200">
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn">Me prévenir</button>
+        </form>
+        <p class="form-msg" id="watchMsg" aria-live="polite"></p>
+      </div>
+
+      <div class="card sound">
+        <label class="switch">
+          <input type="checkbox" id="sound">
+          <span class="track" aria-hidden="true"><span></span></span>
+          <span><b>Son et vibration en cas d’alerte</b><br><span class="muted">Tant que cette page reste ouverte.</span></span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>Le fil de la rando</h2>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+
+      <p class="note">Ce lien est privé : ne le transmets qu’à des personnes de confiance. Il s’arrête tout seul quelques heures après le retour.</p>
+      <p class="note"><a href="/">Balise</a>, l’appli qui prévient tes proches si une rando tourne mal.</p>
+    </section>
+  </main>
+
+  <main id="ended" class="ended" hidden>
+    <img src="/assets/logo.svg" alt="Balise" width="750" height="330">
+    <h1>Ce lien de suivi n’est plus actif</h1>
+    <p>La rando est terminée depuis un moment, ou la personne a arrêté le partage. Pour toute inquiétude, appelle-la directement.</p>
+    <a class="btn" href="/">Découvrir Balise</a>
+  </main>
+
+  <noscript><p class="ended">Active JavaScript pour voir la rando en direct.</p></noscript>
+
+  <script src="/suivi/leaflet/leaflet.js"></script>
+  <script src="/suivi/suivi.js"></script>
+</body>
+</html>
