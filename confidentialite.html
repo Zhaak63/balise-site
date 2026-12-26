@@ -56,7 +56,7 @@
         <tr><td><b>Jeton de notification</b> du téléphone</td><td>T’envoyer les notifications de l’appli (départ d’un proche, alerte…).</td></tr>
       </tbody>
     </table>
-    <p>Ta position n’est enregistrée <b>que pendant une rando que tu as démarrée</b>. En dehors des sorties, Balise ne suit pas ta position.</p>
+    <p>Ta position n’est enregistrée <b>que pendant une rando que tu as démarrée</b>. Pendant la rando, elle est aussi collectée quand l’appli est fermée ou l’écran éteint (si tu l’autorises), pour que tes proches restent prévenus téléphone en poche. Dès que tu termines la rando, le suivi s’arrête : en dehors des sorties, Balise ne suit pas ta position.</p>
     <p>Ces traitements sont nécessaires pour te fournir le service que tu demandes en utilisant l’appli (article 6.1.b du RGPD).</p>
 
     <h2 id="qui-voit">Qui voit quoi ?</h2>
@@ -83,7 +83,7 @@
       <li><b>OVH SAS</b> (France) : nom de domaine et envoi des e-mails (codes de récupération).</li>
       <li><b>Expo (650 Industries, Inc.)</b> et, selon ton téléphone, <b>Google</b> (Firebase Cloud Messaging) ou <b>Apple</b> : acheminement des notifications. Ils reçoivent le jeton de notification et le texte de la notification.</li>
       <li><b>Fonds de carte</b> (Google Maps, IGN – Géoplateforme) : ton téléphone télécharge les cartes directement chez eux, qui voient donc ton adresse IP et la zone affichée, comme pour toute appli de cartographie.</li>
-      <li><b>IGN – Géoplateforme</b> (service public français) : quand tu dessines un tracé qui suit les chemins, notre serveur lui demande le chemin entre deux points. L’IGN reçoit seulement ces deux points, ni ton nom ni ton adresse IP.</li>
+      <li><b>IGN – Géoplateforme</b> (service public français) : quand tu dessines un tracé, notre serveur lui demande le chemin entre deux points et l’altitude le long du tracé (pour le dénivelé). L’IGN reçoit seulement ces points, ni ton nom ni ton adresse IP.</li>
       <li><b>GitHub, Inc.</b> : hébergement de ce site web.</li>
     </ul>
     <p>Certains de ces prestataires sont situés aux États-Unis. Ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne.</p>
@@ -99,6 +99,16 @@
 
     <h2 id="securite">Sécurité</h2>
     <p>Les échanges entre l’appli et le serveur sont chiffrés (HTTPS). Ton téléphone garde sa clé de connexion dans son coffre sécurisé, et le serveur n’en conserve qu’une empreinte. L’accès au serveur est protégé et réservé à l’éditeur.</p>
+
+    <h2 id="suppression">Supprimer ton compte Balise</h2>
+    <p>Tu peux supprimer ton compte Balise et toutes ses données à tout moment :</p>
+    <ol>
+      <li>Dans l’appli Balise, ouvre l’onglet <b>Proches</b>.</li>
+      <li>Descends en bas de la page et touche <b>Supprimer mon compte</b>.</li>
+      <li>Confirme. Le compte est effacé tout de suite.</li>
+    </ol>
+    <p>Tu n’as plus l’appli ou plus accès à ton téléphone ? Écris à <a href="mailto:contact@baliserando.fr?subject=Suppression%20de%20mon%20compte%20Balise">contact@baliserando.fr</a> depuis l’adresse e-mail liée à ton compte, ou en donnant ton pseudo. Ton compte est supprimé sous 7 jours, et tu reçois une confirmation.</p>
+    <p><b>Ce qui est effacé</b> : ton compte (pseudo, nom affiché, adresse e-mail), ta liste de proches et tes invitations, toutes tes randos (positions, tracés, statuts, alertes), tes liens de suivi et les adresses des personnes inscrites à leurs alertes, et le jeton de notification de ton téléphone. <b>Ce qui reste un moment</b> : les copies de sauvegarde de la base, effacées automatiquement au bout de 7 jours. Rien n’est conservé au-delà.</p>
 
     <h2 id="droits">Tes droits</h2>
     <p>Tu peux à tout moment demander à accéder à tes données, les corriger, les effacer, en recevoir une copie, ou t’opposer à un traitement. Écris à <a href="mailto:contact@baliserando.fr">contact@baliserando.fr</a> ; tu recevras une réponse sous un mois au plus. Si tu penses que tes droits ne sont pas respectés, tu peux adresser une réclamation à la CNIL (<a href="https://www.cnil.fr/fr/plaintes">cnil.fr/plaintes</a>).</p>
