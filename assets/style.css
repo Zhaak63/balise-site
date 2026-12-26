@@ -198,7 +198,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .prose h2 { font-size: 26px; margin: 44px 0 12px; letter-spacing: -0.5px; }
 .prose h3 { font-size: 19px; margin: 24px 0 8px; color: var(--night); }
 .prose p, .prose li { color: #3A3450; }
-.prose ul { padding-left: 22px; }
+.prose ul, .prose ol { padding-left: 22px; }
 .prose li { margin: 6px 0; }
 .prose .box { background: var(--cream); border: 2.5px solid var(--violet); border-radius: 20px; padding: 18px 22px; margin: 18px 0; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 12px 0; }
