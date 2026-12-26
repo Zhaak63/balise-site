@@ -209,6 +209,132 @@
     if (this.checked && audio && audio.state === 'suspended') audio.resume();
   });
 
+  // ---------- Notifications du navigateur (même page fermée) ----------
+  var PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
+  var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var PUSH_FLAG = 'balise-push-' + token;
+  var pushOn = false, pushChecked = false, pushBusy = false;
+  var PUSH_DEFAULT = 'Une notification si quelque chose ne va pas, et une autre au retour, même quand cette page est fermée.';
+
+  function flag(v) {
+    try { if (v === undefined) return localStorage.getItem(PUSH_FLAG) === '1'; if (v) localStorage.setItem(PUSH_FLAG, '1'); else localStorage.removeItem(PUSH_FLAG); } catch (e) { /* stockage indisponible */ }
+    return false;
+  }
+  function b64ToBytes(b64) {
+    var pad = '='.repeat((4 - (b64.length % 4)) % 4);
+    var raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function sameKey(sub, key) {
+    try {
+      var a = new Uint8Array(sub.options.applicationServerKey), b = b64ToBytes(key);
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+      return true;
+    } catch (e) { return true; }
+  }
+  function pushMsg(text, cls) {
+    var m = $('pushMsg');
+    m.className = 'form-msg' + (cls ? ' ' + cls : '');
+    m.textContent = text;
+  }
+
+  function renderPush(data) {
+    var card = $('pushCard'), btn = $('pushBtn'), text = $('pushText');
+    if (!data.webPushKey || data.hike.finishedAt) { card.hidden = true; return; }
+    if (!PUSH_OK) {
+      // Sur iPhone, les notifications d'un site ne marchent qu'une fois la page ajoutée à l'écran d'accueil.
+      card.hidden = !IOS;
+      text.textContent = 'Sur iPhone : touche le bouton Partager de Safari, puis « Sur l’écran d’accueil ». Ouvre ensuite Balise depuis ton écran d’accueil et active les notifications ici.';
+      btn.hidden = true;
+      return;
+    }
+    card.hidden = false;
+    if (Notification.permission === 'denied') {
+      text.textContent = 'Les notifications sont bloquées pour ce site. Autorise-les dans les réglages du navigateur, puis recharge la page.';
+      btn.hidden = true;
+      return;
+    }
+    if (!pushChecked) {
+      pushChecked = true;
+      navigator.serviceWorker.getRegistration('/suivi/').then(function (reg) {
+        return reg ? reg.pushManager.getSubscription() : null;
+      }).then(function (sub) {
+        pushOn = !!sub && flag();
+        if (lastData) renderPush(lastData);
+      }).catch(function () { /* pas grave */ });
+    }
+    btn.hidden = false;
+    btn.disabled = pushBusy;
+    btn.textContent = pushOn ? 'Désactiver les notifications' : 'Activer les notifications';
+    btn.classList.toggle('off', pushOn);
+    text.textContent = pushOn ? 'Activées sur ce téléphone. ' + PUSH_DEFAULT : PUSH_DEFAULT;
+  }
+
+  function enablePush(key) {
+    return Notification.requestPermission()
+      .then(function (perm) {
+        if (perm !== 'granted') throw new Error('refus');
+        return navigator.serviceWorker.register('/suivi/sw.js', { scope: '/suivi/' });
+      })
+      .then(function () { return navigator.serviceWorker.ready; })
+      .then(function (reg) {
+        return reg.pushManager.getSubscription()
+          .then(function (sub) {
+            if (sub && !sameKey(sub, key)) return sub.unsubscribe().then(function () { return null; });
+            return sub;
+          })
+          .then(function (sub) { return sub || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) }); });
+      })
+      .then(function (sub) {
+        return fetch(API + '/v1/share/' + encodeURIComponent(token) + '/push', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(sub.toJSON()),
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            if (!res.ok) throw new Error(j.message || 'serveur');
+          });
+        });
+      });
+  }
+
+  function disablePush() {
+    return navigator.serviceWorker.getRegistration('/suivi/')
+      .then(function (reg) { return reg ? reg.pushManager.getSubscription() : null; })
+      .then(function (sub) {
+        if (!sub) return;
+        return fetch(API + '/v1/share/' + encodeURIComponent(token) + '/push/stop', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ endpoint: sub.endpoint }),
+        });
+      });
+  }
+
+  $('pushBtn').addEventListener('click', function () {
+    if (!lastData || !lastData.webPushKey || pushBusy) return;
+    pushBusy = true;
+    pushMsg('');
+    renderPush(lastData);
+    var wasOn = pushOn;
+    (wasOn ? disablePush() : enablePush(lastData.webPushKey))
+      .then(function () {
+        pushOn = !wasOn;
+        flag(pushOn);
+        pushMsg(pushOn ? 'C’est activé : une notification de test vient d’arriver sur ce téléphone.' : 'Notifications désactivées pour cette rando.', 'ok');
+      })
+      .catch(function (e) {
+        var why = 'Impossible d’activer les notifications sur ce navigateur. L’e-mail reste possible.';
+        if (e && e.message === 'refus') why = 'Tu as refusé les notifications pour ce site.';
+        else if (e && e.name === 'Error' && e.message && e.message !== 'serveur') why = e.message; // message du serveur
+        pushMsg(why, 'err');
+      })
+      .then(function () { pushBusy = false; if (lastData) renderPush(lastData); });
+  });
+
   // ---------- Rendu ----------
   function render(data) {
     var h = data.hike, name = data.hiker.displayName;
@@ -225,6 +351,7 @@
     renderStats(h);
     renderTimeline(h);
     $('alertsCard').hidden = !(data.emailAlerts && !h.finishedAt);
+    renderPush(data);
     renderMap(h);
   }
 

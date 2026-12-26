@@ -12,6 +12,9 @@
   <meta name="theme-color" content="#B9A7F4">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/suivi/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Balise">
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/suivi/leaflet/leaflet.css">
   <link rel="stylesheet" href="/suivi/suivi.css">
@@ -40,6 +43,13 @@
       <div id="status" class="status" role="status"></div>
 
       <dl class="stats" id="stats"></dl>
+
+      <div class="card" id="pushCard" hidden>
+        <h2>Notifications sur ce téléphone</h2>
+        <p class="muted" id="pushText"></p>
+        <button type="button" class="btn" id="pushBtn" hidden>Activer les notifications</button>
+        <p class="form-msg" id="pushMsg" aria-live="polite"></p>
+      </div>
 
       <div class="card" id="alertsCard" hidden>
         <h2>Être prévenu par e-mail</h2>
