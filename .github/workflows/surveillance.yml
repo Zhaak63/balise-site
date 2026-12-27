@@ -1,0 +1,82 @@
+# Surveillance du serveur de Balise.
+# Toutes les 5 minutes (GitHub peut prendre un peu de retard), on vérifie que
+# https://api.baliserando.fr/health répond. S'il ne répond plus après 3 essais,
+# une issue est ouverte dans ce dépôt (GitHub prévient Hugo par e-mail).
+# Elle est commentée puis fermée toute seule quand le serveur répond de nouveau.
+name: Surveillance du serveur Balise
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/surveillance.yml'
+
+permissions:
+  issues: write
+
+concurrency:
+  group: surveillance
+  cancel-in-progress: false
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Vérifier api.baliserando.fr
+        id: check
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            body=$(curl -sS --max-time 15 -A "Balise-Surveillance/1.0 (+https://baliserando.fr)" https://api.baliserando.fr/health || true)
+            if printf '%s' "$body" | grep -q '"ok":true'; then ok=1; break; fi
+            echo "Essai $i : réponse inattendue : ${body:0:200}"
+            if [ "$i" -lt 3 ]; then sleep 20; fi
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          if [ "$ok" = 1 ]; then echo "Le serveur répond."; else echo "Le serveur ne répond pas."; fi
+
+      - name: Prévenir Hugo ou fermer l'alerte
+        if: github.event_name != 'push'
+        uses: actions/github-script@v7
+        env:
+          OK: ${{ steps.check.outputs.ok }}
+        with:
+          script: |
+            const title = '🔴 Le serveur Balise ne répond plus';
+            const { owner, repo } = context.repo;
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', creator: 'github-actions[bot]', per_page: 50 }))
+              .data.filter((i) => i.title === title);
+            const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
+            if (process.env.OK !== '1') {
+              if (open.length === 0) {
+                await github.rest.issues.create({
+                  owner, repo, title,
+                  body: [
+                    `@Zhaak63 https://api.baliserando.fr/health ne répond plus (constaté le ${now}, après 3 essais en 1 minute).`,
+                    '',
+                    'Tant que le serveur est arrêté, Balise ne peut pas envoyer les alertes aux proches.',
+                    'À vérifier : la machine, la connexion internet, le tunnel Cloudflare, puis pm2 (« Cordee »).',
+                    '',
+                    'Cette issue se fermera toute seule quand le serveur répondra de nouveau.',
+                  ].join('\n'),
+                });
+                core.warning('Serveur injoignable : issue ouverte.');
+              } else {
+                core.warning('Serveur toujours injoignable (issue déjà ouverte).');
+              }
+            } else {
+              for (const issue of open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `✅ Le serveur répond de nouveau (constaté le ${now}).` });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed' });
+              }
+            }
+
+      # Au moment où ce fichier est envoyé, on teste juste la vérification, sans ouvrir d'issue.
+      - name: Résultat du test
+        if: github.event_name == 'push' && steps.check.outputs.ok != '1'
+        run: |
+          echo "Le serveur ne répond pas depuis GitHub."
+          exit 1
